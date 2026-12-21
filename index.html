@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TRON Wallet Checker</title>
+  <script src="/wallet.js" defer></script>
+</head>
+<body>
+  <main class="crypto-box">
+    <h3>TRON Wallet Checker</h3>
+    <p id="lookupHelp">Read-only TRON mainnet lookup via TronGrid. Enter only a public address, never a private key or recovery phrase. The address is sent to TronGrid; public API rate limits apply.</p>
+
+    <form id="walletForm" class="input-group" novalidate>
+      <label for="walletInput">Public TRON address</label>
+      <input type="text" id="walletInput" placeholder="Enter TRON Wallet Address (e.g., T...)" autocomplete="off" spellcheck="false" aria-describedby="lookupHelp" required />
+      <button type="submit" id="fetchBtn">Check Balance</button>
+    </form>
+
+    <div id="loader" role="status" hidden>Searching the blockchain...</div>
+    <div id="resultCard" class="card" aria-live="polite" hidden>
+      <p><strong>Address:</strong> <span id="resAddress"></span></p>
+      <p><strong>Confirmed TRX Balance:</strong> <span id="resBalance"></span> TRX</p>
+      <p><strong>Account Created:</strong> <span id="resCreated"></span></p>
+    </div>
+    <div id="errorMessage" role="alert" style="color: red;"></div>
+    <noscript>Enable JavaScript to look up a public wallet balance.</noscript>
+  </main>
+</body>
+</html>
